@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birtday Fani 🥳</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Itim&family=Handlee&family=Sriracha&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- TypeIt Library -->
+    <script src="https://cdn.jsdelivr.net/npm/typeit@8.7.1/dist/index.umd.js"></script>
+  </head>
+  <body>
+    <!-- Background Overlay -->
+    <div class="background-overlay" data-src="images/wpnime.jpeg"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="music/bg-music.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="musicToggle" class="music-toggle" onclick="toggleMusic()">
+      🔇
+    </button>
+
+    <!-- Page 1: Welcome -->
+    <div id="hal1" class="kotak">
+      <div id="stiker1" class="stiker">
+        <img id="stiker1a" src="images/pusn3.gif" alt="Sticker" />
+        <img
+          id="stiker1b"
+          class="sembunyi"
+          src="images/terlope2.gif"
+          alt="Sticker Alternative"
+        />
+      </div>
+      <p>Selamat Ulang Tahun<br />Fani! 🥳</p>
+      <div class="tombol">
+        <button onclick="pindahHal(2)">Mulai</button>
+      </div>
+    </div>
+
+    <!-- Page 2: Envelope -->
+    <div id="hal2" class="sembunyi">
+      <div class="envlope-wrapper">
+        <div id="envelope" class="close">
+          <div class="front flap"></div>
+          <div class="front pocket"></div>
+          <div class="letter">
+            <div class="letter-corner corner-tl"></div>
+            <div class="letter-corner corner-br"></div>
+            <div class="message">
+              <p>Untuk Fani 💐</p>
+            </div>
+          </div>
+          <div class="hearts">
+            <div class="heart a1"></div>
+            <div class="heart a2"></div>
+            <div class="heart a3"></div>
+          </div>
+          <div class="sparkles">
+            <div class="sparkle s1"></div>
+            <div class="sparkle s2"></div>
+            <div class="sparkle s3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="reset">
+        <button onclick="bukaEnvelope()">Buka</button>
+      </div>
+    </div>
+
+    <!-- Page 3: Birth Year Input -->
+    <div id="hal3" class="kotak sembunyi">
+      <div id="stiker2" class="stiker">
+        <img id="stiker2a" src="images/pusn2.gif" alt="Sticker" />
+        <img
+          id="stiker2b"
+          class="sembunyi"
+          src="images/terlope2.gif"
+          alt="Sticker Alternative"
+        />
+      </div>
+      <div class="input-range-container">
+        <label for="tahunLahir">Tahun Kelahiranmu Kapan? 🤔</label>
+        <input
+          type="range"
+          id="tahunLahir"
+          min="1990"
+          max="2020"
+          value="2000"
+        />
+        <output id="tahunLahirOutput">2000</output>
+      </div>
+      <div class="tombol">
+        <button onclick="pindahHal(4)">Lanjut</button>
+      </div>
+    </div>
+
+    <!-- Page 4: Memory Game -->
+    <div id="hal4" class="kotak sembunyi">
+      <canvas id="game-canvas"></canvas>
+      <h2>Permainan Memori 🎮</h2>
+      <p>Cocokkan kartu-kartu ini! 😋</p>
+      <div id="kotakPesan"></div>
+      <div id="papanGame" class="papanGame"></div>
+      <p id="statusGame"></p>
+      <button id="lanjut" onclick="pindahHal(5)" class="sembunyi">
+        Lihat Pesan Cinta!
+      </button>
+      <button id="ulang" onclick="mulaiHal4()" class="tombolCadangan sembunyi">
+        Coba Lagi!
+      </button>
+    </div>
+
+    <!-- Page 5: Memory Photos -->
+    <div id="hal5" class="kotak sembunyi">
+      <h2>Momen Berhargamu 💕</h2>
+      <p style="margin-bottom: 20px">Kenangan indah yang tak terlupakan...</p>
+
+      <!-- Gallery Slideshow -->
+      <div class="gallery-container">
+        <div class="gallery-wrapper">
+          <div class="photo-slide active">
+            <img
+              src="photos/WhatsApp Image 2025-10-12 at 21.54.23_3193aa4c.jpg"
+              alt="Kenanganmu 1"
+            />
+            <p class="photo-caption">A Moment in Time ⏳</p>
+          </div>
+          <div class="photo-slide">
+            <img
+              src="photos/WhatsApp Image 2025-10-12 at 23.44.54_9a8d2394.jpg"
+              alt="Kenanganmu 2"
+            />
+            <p class="photo-caption">A Sweet Throwback ⏪</p>
+          </div>
+          <div class="photo-slide">
+            <img
+              src="photos/WhatsApp Image 2025-10-12 at 23.44.55_e50cd91e.jpg"
+              alt="Kenanganmu 3"
+            />
+            <p class="photo-caption">Golden Days ☀️</p>
+          </div>
+          <div class="photo-slide">
+            <img
+              src="photos/WhatsApp Image 2025-10-13 at 00.06.33_c3bd87a5.jpg"
+              alt="Kenanganmu 4"
+            />
+            <p class="photo-caption">Hello, New Chapter 📖</p>
+          </div>
+          <div class="photo-slide">
+            <img
+              src="photos/WhatsApp Image 2025-10-13 at 00.06.34_093a9e25.jpg"
+              alt="Kenanganmu 5"
+            />
+            <p class="photo-caption">Beautiful Memories 💕</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <button class="gallery-btn prev" onclick="changePhoto(-1)">❮</button>
+        <button class="gallery-btn next" onclick="changePhoto(1)">❯</button>
+
+        <!-- Dots Indicator -->
+        <div class="gallery-dots">
+          <span class="dot active" onclick="currentPhoto(1)"></span>
+          <span class="dot" onclick="currentPhoto(2)"></span>
+          <span class="dot" onclick="currentPhoto(3)"></span>
+          <span class="dot" onclick="currentPhoto(4)"></span>
+          <span class="dot" onclick="currentPhoto(5)"></span>
+        </div>
+      </div>
+
+      <div class="tombol">
+        <button onclick="pindahHal(6)">Lanjut 💝</button>
+      </div>
+    </div>
+
+    <!-- Page 6: Final Message -->
+    <div id="hal6" class="kotak sembunyi">
+      <canvas id="fireworks-canvas"></canvas>
+      <div id="stiker3" class="stiker">
+        <img id="stiker3a" src="images/panah.gif" alt="Sticker" />
+        <img
+          id="stiker3b"
+          class="sembunyi"
+          src="images/terlope2.gif"
+          alt="Sticker Alternative"
+        />
+      </div>
+      <div class="textOverlay">
+        <p id="teksCinta"></p>
+        <p id="pesanAkhir"></p>
+        <p id="teksLucu"></p>
+      </div>
+      <div class="tombol">
+        <button onclick="lihatGallery()">Lihat Galeri Foto 💕</button>
+      </div>
+    </div>
+
+    <!-- Background Decorations -->
+    <div class="wrapper">
+      <div class="circ">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
