@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>送给你的特别礼物 💞</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+  <meta name="description" content="送给你的特别礼物">
+  <meta property="og:title" content="这是给你的 ✨">
+  <meta property="og:description" content="送给你的特别礼物 ✨">
+  <meta property="og:image" content="images/thumbnail.jpg">
+  <meta property="og:image:alt" content="hbd">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Handlee&family=Sriracha&display=swap" rel="stylesheet"><script src="typeit.js"></script><link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio src="music/bg-music.mp3" id="linkmp3"></audio>
+
+  <!-- Background / Wallpaper -->
+  <div class="background-overlay" data-src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDxPxdEWBDAyw0TWLqZ5z5Gzak103RGpxKBgW_m0kJ4-_ce2BflVdXqTHzbwGfcCzoC_jMrM3WSDbE9Rgj44d4NZC2oyykxuIfDblLQjdlCnU_qAvLw9qUH38FdpmDOYuOTtWFdIo8DUdS4xldaTxA17Ut_RjOSTb28jJMYDqN2yItm-v1OUomSHyeiyEz/s1600/89250.jpg"></div>
+
+  <!-- 第一页：信封 -->
+  <div id="hal1">
+    <div class="envlope-wrapper">
+      <div id="envelope" class="close">
+        <div class="front flap"></div>
+        <div class="front pocket"></div>
+        <div class="letter">
+          <div class="letter-corner corner-tl"></div>
+          <div class="letter-corner corner-br"></div>
+          <div class="message">
+            <p>嗨，你好呀！✨</p>
+          </div>
+        </div>
+        <div class="hearts">
+          <div class="heart a1"></div>
+          <div class="heart a2"></div>
+          <div class="heart a3"></div>
+        </div>
+        <div class="sparkles">
+          <div class="sparkle s1"></div>
+          <div class="sparkle s2"></div>
+          <div class="sparkle s3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="reset">
+      <button onclick="bukaEnvelope()">打开</button>
+    </div>
+  </div>
+
+  <!-- 第二页：记忆游戏 -->
+  <div id="hal2" class="kotak sembunyi">
+    <div class="decor decor-tl"></div>
+    <div class="decor decor-br"></div>
+    <canvas id="game-canvas"></canvas>
+    <h2 style="font-size:18.5px">送你一个小游戏 🎁</h2>
+    <p style="font-size:14.5px">翻出两张相同的卡片吧！🫣</p>
+    <div id="kotakPesan"></div>
+    <div id="papanGame" class="papanGame"></div>
+    <p id="statusGame"></p>
+    <button id="lanjut" onclick="pindahHal(3)" class="sembunyi">查看生日留言！</button>
+    <button id="ulang" onclick="mulaiHal2()" class="tombolCadangan sembunyi">再试一次！</button>
+  </div>
+
+  <!-- 第三页：许愿 -->
+  <div id="hal3" class="kotak sembunyi">
+    <div class="decor decor-tl"></div>
+    <div class="decor decor-br"></div>
+    <h2 style="font-size:18.5px">许个愿望吧 🎉</h2>
+    <img src="images/kue.gif" style="width: 0; height: auto; margin: 10px auto; display: block;" />
+    <!-- 蛋糕 + 蜡烛 CSS -->
+    <div class="kue-container">
+    <div class="lilin-container">
+        <div class="lilin">
+        <div class="api" id="apiLilin"></div>
+        </div>
+    </div>
+
+    <div class="kue">
+        <div class="lapisan lapisan-atas">
+        <div class="krim"></div>
+        <div class="krim"></div>
+        <div class="krim"></div>
+        </div>
+        <div class="lapisan lapisan-tengah">
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        </div>
+        <div class="lapisan lapisan-bawah">
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        <div class="coklat"></div>
+        </div>
+    </div>
+    </div>
+
+    <p style="font-size:14.5px">闭上眼睛，许个愿望，<br>然后吹灭蜡烛吧！🫣</p>
+    <button onclick="tiupLilin()">吹蜡烛 🌬️</button>
+  </div>
+
+  <!-- 第四页：最终留言 -->
+  <div id="hal4" class="kotak sembunyi">
+    <div class="decor decor-tl"></div>
+    <div class="decor decor-br"></div>
+    <!-- 贴纸 Gif -->
+    <div id="stiker4" class="stiker">
+        <img id="stiker4a" src="images/kue.gif" />
+        <img id="stiker4b" class="sembunyi" src="images/semprot.gif" />
+        <img id="stiker4c" class="sembunyi" src="images/terlope.gif" />
+    </div>
+    <div id="containerPesan">
+	    <p id="teksCinta"></p>
+	    <p id="pesanAkhir"></p>
+	    <p id="teksLucu"></p>
+    </div>
+    <button style="display:none" onclick="shareWa()">发送给TA！</button>
+  </div>
+  <div class="tombol">
+    <button style="padding:4px 12px;" onclick="balasWa()">💌 回复</button>
+  </div>
+
+  <!-- 圆圈动画 --><div><div><div class="circ"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+
+  <script>
+    // 记忆游戏卡片图标
+    const kartu = [
+	  { id: 3, icon: '🌺', pesan: '' },
+	  { id: 5, icon: '🎁', pesan: '' },
+	  { id: 1, icon: '🎉', pesan: '' },
+	  { id: 6, icon: '💘', pesan: '' },
+	  { id: 2, icon: '🥳', pesan: '' },
+	  { id: 4, icon: '💝', pesan: '' },
+	  { id: 1, icon: '🎉', pesan: '' },
+	  { id: 3, icon: '🌺', pesan: '' },
+	  { id: 5, icon: '🎁', pesan: '' },
+	  { id: 2, icon: '🥳', pesan: '' },
+	  { id: 4, icon: '💝', pesan: '' },
+	  { id: 6, icon: '💘', pesan: '' }
+	];
+
+    // 在这里编辑文字内容
+    const txtDoa = "<b style='font-size:20px'>生日快乐呀，朋友！🥳</b>";
+    const txtPesanAkhir = "在你生日的这一天，一起许个愿吧 🫣 愿你永远健康平安，心情愉快，做什么事都顺顺利利的 ✨<br><br>新的一岁，希望你变得更厉害、更自信！无论遇到什么困难，都能笑着面对。你的梦想一定会一个一个实现的 🌟<br><br>继续加油吧！永远不要害怕失败哦，朋友们都在为你加油打气呢。还有，别忘了要常常开心呀 🎊";
+    const txtLucu = "最后，<br><b>升级快乐 🎉</b>还有……<br><b style='font-size:18px'>祝你生日快乐，友谊长存 🥳</b>";
+
+    const textWhatsapp = "我看完啦 🫢 谢谢你哈哈哈！！";
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
